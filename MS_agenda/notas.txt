@@ -1,0 +1,7 @@
+npx nodemon src/app.js
+
+GET /disponibilidad
+POST /turnos
+PUT /turnos/{id}
+DELETE /turnos/{id}
+GET /turnos/paciente/{id}

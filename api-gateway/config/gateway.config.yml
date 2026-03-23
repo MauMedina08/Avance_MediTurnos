@@ -1,0 +1,84 @@
+http:
+  port: 8080
+
+admin:
+  port: 9876
+  host: localhost
+
+apiEndpoints:
+  # Agenda Service - todas las rutas y métodos
+  agendaTurnos:
+    path: ['/turnos', '/turnos/*']
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+
+  agendaAuth:
+    path: ['/auth', '/auth/*']
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+
+  # Pacientes Service - todas las rutas y métodos
+  pacientes:
+    path: ['/pacientes', '/pacientes/*']
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+
+serviceEndpoints:
+  agendaService:
+    url: http://localhost:3000
+
+  pacientesService:
+    url: http://localhost:3001
+
+policies:
+  - basic-auth
+  - cors
+  - expression
+  - key-auth
+  - log
+  - oauth2
+  - proxy
+  - rate-limit
+
+pipelines:
+  # Pipeline para turnos (agenda)
+  agendaTurnosPipeline:
+    apiEndpoints:
+      - agendaTurnos
+    policies:
+      - cors:
+          - action:
+              origin: '*'
+              methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+              allowedHeaders: ['Content-Type', 'Authorization']
+      - proxy:
+          - action:
+              serviceEndpoint: agendaService
+              changeOrigin: true
+
+  # Pipeline para auth (agenda)
+  agendaAuthPipeline:
+    apiEndpoints:
+      - agendaAuth
+    policies:
+      - cors:
+          - action:
+              origin: '*'
+              methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+              allowedHeaders: ['Content-Type', 'Authorization']
+      - proxy:
+          - action:
+              serviceEndpoint: agendaService
+              changeOrigin: true
+
+  # Pipeline para pacientes
+  pacientesPipeline:
+    apiEndpoints:
+      - pacientes
+    policies:
+      - cors:
+          - action:
+              origin: '*'
+              methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+              allowedHeaders: ['Content-Type', 'Authorization']
+      - proxy:
+          - action:
+              serviceEndpoint: pacientesService
+              changeOrigin: true

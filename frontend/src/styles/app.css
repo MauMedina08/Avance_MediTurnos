@@ -1,0 +1,70 @@
+/* MediTurnos - Estilos del dashboard médico */
+
+:root {
+  --mediturnos-primary: #0d6efd;
+  --mediturnos-bg: #f8f9fa;
+  --mediturnos-card-border: #dee2e6;
+}
+
+body {
+  background-color: var(--mediturnos-bg);
+  min-height: 100vh;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+}
+
+/* Navbar */
+.navbar-brand {
+  font-size: 1.35rem;
+}
+
+.nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Cards */
+.card {
+  border: 1px solid var(--mediturnos-card-border);
+  border-radius: 0.5rem;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--mediturnos-card-border);
+  font-weight: 600;
+}
+
+/* Tablas */
+.table th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* Formularios */
+.form-label {
+  font-weight: 500;
+}
+
+/* Badges de estado */
+.badge {
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .table-responsive {
+    font-size: 0.9rem;
+  }
+}
